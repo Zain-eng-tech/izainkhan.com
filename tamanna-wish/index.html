@@ -551,7 +551,7 @@
       lowPass.frequency.value = 900;
 
       masterGain = ctx.createGain();
-      masterGain.gain.value = isMuted ? 0.0001 : 0.18;
+      masterGain.gain.value = isMuted ? 0.0001 : 0.05;
 
       loopSource = ctx.createBufferSource();
       loopSource.buffer = buffer;
@@ -581,7 +581,7 @@
       }
 
       bgVideo.muted = isMuted;
-      bgVideo.volume = 0.12; // bohat halki background, sirf halki halki
+      bgVideo.volume = 0.05; // bohat halki background, sirf halki halki
       bgVideo.playbackRate = 1.0;
       bgVideo.defaultPlaybackRate = 1.0; // slowed+reverb song, is liye speedup nahi, normal speed
 
@@ -915,7 +915,7 @@
           masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
         } else {
           if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-          masterGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.05);
+          masterGain.gain.setTargetAtTime(0.05, audioCtx.currentTime, 0.05);
         }
       } else if (bgVideo) {
         bgVideo.muted = isMuted;
